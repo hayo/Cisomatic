@@ -113,10 +113,10 @@ function ia_rapport_standpunten(array $a): array
     return $b;
 }
 
-/** Tekst uit een tekstvak als alinea's, één per regel. */
+/** Tekst uit een tekstvak als alinea's, of als lijst bij losse punten. */
 function ia_alineas(string $tekst): array
 {
-    return array_map(static fn (string $regel): array => ['alinea', $regel], cm_regels($tekst));
+    return cm_tekstblokken($tekst);
 }
 
 /**

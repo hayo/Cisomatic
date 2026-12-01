@@ -259,6 +259,15 @@ nog twee, alleen in het `.odt`-bestand: `noot` (kleine grijze tekst) en
 `vraagblok`, een vraag als blok om in te vullen. Zie Vragenlijst als .odt. `src/opmaak.php` maakt er
 HTML van, `src/odt.php` het `.odt`-bestand, zodat die twee niet uit elkaar lopen.
 
+Een `h4` is in de rapporten meestal een vraag. Die staat in een gekleurde balk,
+zodat vraag en antwoord goed uit elkaar te houden zijn. Staat er direct een
+tweede `h4` onder, dan is de eerste een tussenkop, zonder balk.
+
+Een antwoord uit een tekstvak gaat door `cm_tekstblokken()`. Eén regel wordt een
+alinea. Meer regels worden een lijst, want losse korte alinea's onder elkaar
+lezen lastig. Is een regel langer dan 300 tekens (`CM_LOPENDE_TEKST`), dan is
+het lopende tekst, en blijft elke regel een alinea.
+
 Het `.odt`-bestand krijgt een vaste opbouw. De `h1` en alles tot de eerste `h2`
 vormen de titelpagina, zonder voettekst. Daarna volgt een inhoudsopgave met de
 `h2` en `h3`, en dan de hoofdstukken. De inhoudsopgave is een echte: elke kop

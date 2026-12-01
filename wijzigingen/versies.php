@@ -14,6 +14,15 @@ declare(strict_types=1);
 
 return [
     [
+        'versie' => '1.3.15',
+        'datum' => '2026-12-01',
+        'wijzigingen' => [
+            'Een antwoord met meer regels staat in het document nu als lijst met punten, en niet meer als losse korte '
+                . 'alinea’s. Dat leest rustiger. Lange alinea’s blijven gewone tekst.',
+            'Dit geldt voor de IAMA, de DPIA, de AI-scan, fit/gap 1.0 en het CIO-oordeel.',
+        ],
+    ],
+    [
         'versie' => '1.3.14',
         'datum' => '2026-12-01',
         'wijzigingen' => [

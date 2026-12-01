@@ -719,7 +719,7 @@ function fg_document_uitkomst(array $a, array $u): array
                 fg_aantal($u['totaal']),
                 $t['nee']
             )],
-        ...array_map(static fn (string $r): array => ['alinea', $r], cm_regels((string) ($a['fg_toelichting'] ?? ''))),
+        ...cm_tekstblokken((string) ($a['fg_toelichting'] ?? '')),
         ['tabel', [
             'kop' => ['Deel', 'Normen', 'Voldoet', 'Nog niet', 'N.v.t.'],
             'rijen' => $rijen,
@@ -771,7 +771,7 @@ function fg_document_reikwijdte(array $a, array $u): array
         ['alinea', 'De eisen gelden voor de systemen en processen die ' . $opdrachtgever . ' afneemt, en waarin '
             . 'informatie van of voor ' . $opdrachtgever . ' wordt verwerkt. Ook het beheer valt eronder.'],
         ['h3', 'Systemen en processen'],
-        ...array_map(static fn (string $r): array => ['alinea', $r], cm_regels((string) ($a['fg_omschrijving'] ?? ''))),
+        ...cm_tekstblokken((string) ($a['fg_omschrijving'] ?? '')),
         ['h3', 'Welke normen gelden'],
         ...array_map(static fn (array $k): array => ['term', $k[0], $k[1]], $u['kenmerken']),
         ['term', 'Rol bij persoonsgegevens', cm_antwoord_tekst('fg_rol', $a)],

@@ -58,11 +58,11 @@ function co_rapport_kern(array $a, array $u): array
         ['h2', 'Kern van het oordeel'],
         ['term', 'Oordeel', CO_OORDELEN[$u['oordeel']]['label']],
         ['alinea', CO_OORDELEN[$u['oordeel']]['betekenis']],
-        ...array_map(static fn (string $regel): array => ['alinea', $regel], cm_regels((string) ($a['co_kern'] ?? ''))),
+        ...cm_tekstblokken((string) ($a['co_kern'] ?? '')),
         ...(!$u['afwijking'] ? [] : [
             ['h3', 'Afwijking van het voorstel'],
             ['alinea', 'Het formulier stelde voor: ' . mb_strtolower(CO_OORDELEN[$u['voorstel']]['label'], 'UTF-8') . '.'],
-            ...array_map(static fn (string $r): array => ['alinea', $r], cm_regels((string) ($a['co_afwijking'] ?? ''))),
+            ...cm_tekstblokken((string) ($a['co_afwijking'] ?? '')),
         ]),
         ...($u['voorwaarden'] === [] ? [] : [
             ['h3', 'Voorwaarden'],
@@ -134,8 +134,7 @@ function co_rapport_gebieden(array $a, array $u): array
             ...$b,
             ['h3', $nummer . '. ' . $gebied['naam']],
             ['term', 'Risico', cm_niveau_label($u['gebieden'][$id]['niveau'])],
-            ...array_map(static fn (string $r): array => ['alinea', $r],
-                cm_regels((string) ($a['co_' . $id . '_toelichting'] ?? ''))),
+            ...cm_tekstblokken((string) ($a['co_' . $id . '_toelichting'] ?? '')),
             ['tabel', [
                 'kop' => ['Aspect', 'Oordeel', 'Bevinding'],
                 'rijen' => $rijen,
@@ -172,7 +171,7 @@ function co_rapport_opvolging(array $a, array $u): array
 {
     return [
         ['h2', 'Opvolging'],
-        ...array_map(static fn (string $r): array => ['alinea', $r], cm_regels((string) ($a['co_opvolging'] ?? ''))),
+        ...cm_tekstblokken((string) ($a['co_opvolging'] ?? '')),
         ['genummerd', $u['vervolg']],
         ['h3', 'Reactie van de opdrachtgever'],
         ['alinea', 'Neemt de opdrachtgever het oordeel over? Wat gebeurt er met elke voorwaarde en elke aanbeveling, '
