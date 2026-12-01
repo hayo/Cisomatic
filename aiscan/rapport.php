@@ -41,7 +41,7 @@ function ai_rapport_inleiding(array $a, array $u, string $naam): array
         ...(($a['organisatieonderdeel'] ?? '') === '' ? [] : [['term', 'Organisatie', (string) $a['organisatieonderdeel']]]),
         ...(($a['email'] ?? '') === '' ? [] : [['term', 'Contact', (string) $a['email']]]),
         ['h2', 'De toepassing'],
-        ...array_map(static fn (string $regel): array => ['alinea', $regel], cm_regels((string) $a['ai_omschrijving'])),
+        ...cm_tekstblokken((string) $a['ai_omschrijving']),
     ];
 }
 

@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+/** Vanaf deze lengte is een regel uit een tekstvak lopende tekst, en geen punt in een lijst. */
+const CM_LOPENDE_TEKST = 300;
+
 /** De vijf niveaus, van Zeer laag tot Zeer hoog. */
 const CM_NIVEAUS = ['zl' => 'Zeer laag', 'l' => 'Laag', 'm' => 'Midden', 'h' => 'Hoog', 'zh' => 'Zeer hoog'];
 
@@ -139,6 +142,26 @@ function cm_uitleg_en_acties(string $tekst): array
 function cm_regels(string $tekst): array
 {
     return array_values(array_filter(array_map('trim', explode("\n", $tekst)), 'strlen'));
+}
+
+/**
+ * Een antwoord uit een tekstvak als documentblokken. Eén regel is een alinea.
+ * Meer regels zijn meestal losse punten, en losse korte alinea's onder elkaar
+ * lezen lastig. Die worden daarom een lijst. Staat er een regel van meer dan
+ * CM_LOPENDE_TEKST tekens tussen, dan is het lopende tekst, en blijft elke
+ * regel een alinea.
+ *
+ * @return list<array{0:string,1:string|list<string>}>
+ */
+function cm_tekstblokken(string $tekst): array
+{
+    $regels = cm_regels($tekst);
+
+    if (count($regels) < 2 || max(array_map('mb_strlen', $regels)) > CM_LOPENDE_TEKST) {
+        return array_map(static fn (string $regel): array => ['alinea', $regel], $regels);
+    }
+
+    return [['lijst', $regels]];
 }
 
 /** Bestandsnaam met de datum, het formulier en de naam van het project. */

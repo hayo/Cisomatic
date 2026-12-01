@@ -23,7 +23,8 @@ function cm_blokken_naar_html(array $blokken): array
     $html = '';
     $inhoud = [];
 
-    foreach ($blokken as $blok) {
+    $blokken = array_values($blokken);
+    foreach ($blokken as $i => $blok) {
         if ($blok[0] === 'h2') {
             $id = 'hoofdstuk-' . (count($inhoud) + 1);
             $inhoud[] = ['id' => $id, 'titel' => $blok[1]];
@@ -34,7 +35,7 @@ function cm_blokken_naar_html(array $blokken): array
         $html .= match ($blok[0]) {
             'h1' => '<h2>' . h($blok[1]) . '</h2>',
             'h3' => '<h4>' . h($blok[1]) . '</h4>',
-            'h4' => '<h5>' . h($blok[1]) . '</h5>',
+            'h4' => (($blokken[$i + 1][0] ?? '') === 'h4' ? '<h5 class="tussenkop">' : '<h5>') . h($blok[1]) . '</h5>',
             'term' => '<p><strong>' . h($blok[1]) . ':</strong> ' . h($blok[2]) . '</p>',
             'lijst' => '<ul>' . cm_items_html($blok[1]) . '</ul>',
             'genummerd' => '<ol>' . cm_items_html($blok[1]) . '</ol>',

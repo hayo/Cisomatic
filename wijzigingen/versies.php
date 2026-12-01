@@ -14,6 +14,24 @@ declare(strict_types=1);
 
 return [
     [
+        'versie' => '1.3.15',
+        'datum' => '2026-12-01',
+        'wijzigingen' => [
+            'Een antwoord met meer regels staat in het document nu als lijst met punten, en niet meer als losse korte '
+                . 'alinea’s. Dat leest rustiger. Lange alinea’s blijven gewone tekst.',
+            'Dit geldt voor de IAMA, de DPIA, de AI-scan, fit/gap 1.0 en het CIO-oordeel.',
+        ],
+    ],
+    [
+        'versie' => '1.3.14',
+        'datum' => '2026-12-01',
+        'wijzigingen' => [
+            'In het document staat elke vraag nu in een gekleurde balk. Zo zie je beter waar de vraag ophoudt en het '
+                . 'antwoord begint. Dat geldt voor het .odt-bestand en voor het document op de pagina.',
+            'In het .odt-bestand begint de tekst nu een stuk lager, en niet meer direct onder het logo.',
+        ],
+    ],
+    [
         'versie' => '1.3.13',
         'datum' => '2026-11-24',
         'wijzigingen' => [

@@ -937,7 +937,23 @@
 }
 
 #cisomatic [data-document] > h4 { font-size: 110%; margin-top: 1.4em; }
-#cisomatic [data-document] > h5 { margin-top: 1.2em; }
+#cisomatic [data-document] > h5 {
+    margin-top: 1.6em;
+    margin-bottom: 0.6em;
+    padding: 0.45em 0.8em;
+    background: var(--pill-bg);
+    border-left: 0.2em solid var(--ink);
+    border-radius: 0 0.4em 0.4em 0;
+    color: var(--pill-ink);
+}
+
+#cisomatic [data-document] > h5.tussenkop {
+    margin-bottom: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: inherit;
+}
 
 #cisomatic [data-document] blockquote {
     background: var(--pill-bg);
