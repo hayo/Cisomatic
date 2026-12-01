@@ -68,6 +68,11 @@ const CM_ODT_STIJLEN = '<?xml version="1.0" encoding="UTF-8"?>' . "\n"
  <style:text-properties fo:font-size="13pt"/>
 </style:style>
 <style:style style:name="Heading_20_3" style:display-name="Heading 3" style:family="paragraph" style:parent-style-name="Heading" style:next-style-name="Text_20_body" style:default-outline-level="3" style:class="text">
+ <style:paragraph-properties fo:margin-top="0.75cm" fo:margin-bottom="0.25cm" fo:line-height="125%" fo:padding-top="0.12cm" fo:padding-bottom="0.12cm" fo:padding-left="0.25cm" fo:padding-right="0.2cm" fo:background-color="{vlak}" fo:border-left="3pt solid {kleur}" fo:border-right="none" fo:border-top="none" fo:border-bottom="none" style:join-border="false"/>
+ <style:text-properties fo:font-size="10.5pt"/>
+</style:style>
+<style:style style:name="Tussenkop" style:family="paragraph" style:parent-style-name="Heading" style:next-style-name="Text_20_body" style:default-outline-level="3" style:class="text">
+ <style:paragraph-properties fo:margin-top="0.75cm" fo:margin-bottom="0cm"/>
  <style:text-properties fo:font-size="11pt"/>
 </style:style>
 <style:style style:name="List_20_Paragraph" style:display-name="List Paragraph" style:family="paragraph" style:parent-style-name="Text_20_body" style:class="list">
@@ -234,7 +239,8 @@ function cm_odt(array $blokken, string $auteur = '', string $kenmerk = ''): stri
             . '<text:bookmark text:name="' . $naam . '"/>' . cm_odt_tekst($tekst) . '</text:h>';
     };
 
-    foreach ($blokken as $blok) {
+    $blokken = array_values($blokken);
+    foreach ($blokken as $i => $blok) {
         if ($plek === null && $blok[0] === 'h2') {
             $plek = strlen($body);
         }
@@ -245,7 +251,9 @@ function cm_odt(array $blokken, string $auteur = '', string $kenmerk = ''): stri
             'h3' => $plek === null
                 ? '<text:h text:style-name="Heading_20_2" text:outline-level="2">' . cm_odt_tekst($blok[1]) . '</text:h>'
                 : $kop($blok[1], 2, 'Heading_20_2'),
-            'h4' => '<text:h text:style-name="Heading_20_3" text:outline-level="3">' . cm_odt_tekst($blok[1]) . '</text:h>',
+            // Een vraag krijgt een balk. Een kop met meteen een vraag eronder is een tussenkop, zonder balk.
+            'h4' => '<text:h text:style-name="' . (($blokken[$i + 1][0] ?? '') === 'h4' ? 'Tussenkop' : 'Heading_20_3')
+                . '" text:outline-level="3">' . cm_odt_tekst($blok[1]) . '</text:h>',
             'term' => '<text:p text:style-name="' . ($plek === null ? 'Titelgegevens' : 'Text_20_body') . '">'
                 . '<text:span text:style-name="Strong_20_Emphasis">'
                 . cm_odt_tekst($blok[1]) . ':</text:span> ' . cm_odt_tekst($blok[2]) . '</text:p>',
@@ -446,8 +454,10 @@ function cm_odt_opmaak(string $titel, ?array $logo): string
             . '" svg:height="' . $cm($logo['hoogte']) . '" draw:z-index="0"><draw:image xlink:href="' . $logo['pad']
             . '" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad"/></draw:frame>'
             . cm_odt_woordmerk($logo) . '</text:p></style:header>';
-        $kopstijl = '<style:header-style><style:header-footer-properties fo:min-height="' . $cm($logo['hoogte'])
-            . '" fo:margin-bottom="1cm"/></style:header-style>';
+        // De hoogte van de koptekst telt de witruimte eronder mee. Zonder die
+        // optelling begon de tekst direct onder het lint.
+        $kopstijl = '<style:header-style><style:header-footer-properties fo:min-height="' . $cm($logo['hoogte'] + 1.3)
+            . '" fo:margin-bottom="1.3cm"/></style:header-style>';
         $grafisch = '<style:style style:name="Logo" style:family="graphic"><style:graphic-properties style:wrap="none" '
             . 'style:vertical-pos="from-top" style:vertical-rel="page" style:horizontal-pos="from-left" '
             . 'style:horizontal-rel="page" fo:border="none" fo:padding="0cm"/></style:style>'
